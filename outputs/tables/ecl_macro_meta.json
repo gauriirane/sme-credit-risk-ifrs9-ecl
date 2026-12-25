@@ -1,0 +1,18 @@
+{
+  "revolver_ccf": 0.5,
+  "sicr_pd_mult": 1.75,
+  "yr1_default_share": 0.0096,
+  "median_months_to_default": 56.1,
+  "global_train_gross_lgd": 0.6817,
+  "macro_1f_alpha": -1.9814,
+  "macro_1f_beta_unemp": 0.3317,
+  "macro_1f_pvalue": 0.000299,
+  "macro_1f_r2": 0.5931,
+  "macro_1f_adj_r2": 0.566,
+  "macro_2f_adj_r2": 0.6364,
+  "scenarios": {
+    "Baseline": 0.0,
+    "Mild_Downturn": 1.5,
+    "Severe_Shock": 4.0
+  }
+}

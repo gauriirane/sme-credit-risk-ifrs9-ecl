@@ -1,0 +1,4 @@
+scenario,delta_unemp_pp,approve_all_profit_m,optimal_cutoff,opt_approval_rate_pct,opt_portfolio_pd_pct,opt_el_rate_pct,opt_net_profit_m,profit_lift_vs_all_m,el_avoided_vs_all_m
+Baseline,0.0,2891.45,515,99.82,6.49,1.09,2893.4,1.95,7.86
+Mild_Downturn,1.5,2436.49,530,99.76,10.18,1.72,2443.18,6.69,14.78
+Severe_Shock,4.0,1171.03,535,99.7,20.4,3.48,1187.92,16.89,22.7

@@ -1,0 +1,5 @@
+cohort_split,total_rows,miss_apr_pct,miss_collateral_pct,miss_rate_type_pct,miss_proc_pct,miss_naics_pct,miss_mtd_def_pct,zero_chgoff_def_pct
+TRAIN,419310,100.0,0.0,100.0,0.0,4.02,0.0,0.0
+OOT_CRISIS,184561,82.58,0.0,82.58,0.0,0.0,0.0,0.0
+OOT_RECOVERY,160535,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+OOT_NORMAL,148521,0.0,0.0,0.0,0.0,0.0,0.0,0.0

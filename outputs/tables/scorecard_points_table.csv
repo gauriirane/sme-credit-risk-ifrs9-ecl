@@ -1,0 +1,57 @@
+feature,bin,share_pct,bad_rate_pct,woe,points
+processing_method,7a General,10.53,9.41,-0.2871,64.4
+processing_method,Community Express,3.18,20.2,-1.1782,46.8
+processing_method,OTHER,3.67,8.14,-0.129,67.5
+processing_method,Patriot Express Loans,3.25,13.49,-0.694,56.4
+processing_method,Preferred Lenders Program,26.67,5.98,0.2031,74.1
+processing_method,Rural Loan Initiative,1.62,9.14,-0.2571,65.0
+processing_method,SBA Express Program,48.44,5.99,0.2016,74.1
+processing_method,Small Loan Advantage Initiative,2.63,8.11,-0.1259,67.6
+guarantee_pct,"(-inf, 0.5]",48.7,6.04,0.1931,72.0
+guarantee_pct,"(0.5, 0.75]",24.68,6.35,0.1389,71.5
+guarantee_pct,"(0.75, 0.85]",10.83,11.35,-0.4967,65.1
+guarantee_pct,"(0.85, inf]",15.79,9.46,-0.2925,67.1
+naics_2,11,1.82,6.0,0.1973,75.1
+naics_2,23,9.72,7.76,-0.0765,68.1
+naics_2,31,1.96,7.38,-0.0227,69.5
+naics_2,32,2.3,7.18,0.0073,70.3
+naics_2,33,4.8,6.41,0.1289,73.4
+naics_2,42,6.09,8.19,-0.1352,66.6
+naics_2,44,10.72,8.61,-0.1894,65.2
+naics_2,45,4.04,10.44,-0.4028,59.8
+naics_2,48,3.62,6.64,0.0911,72.4
+naics_2,51,1.36,6.5,0.1111,72.9
+naics_2,52,1.43,4.26,0.5559,84.3
+naics_2,53,2.03,4.55,0.4894,82.6
+naics_2,54,10.68,6.01,0.1982,75.2
+naics_2,56,4.37,6.95,0.0431,71.2
+naics_2,61,1.28,7.0,0.0324,70.9
+naics_2,62,10.2,5.14,0.3632,79.4
+naics_2,71,2.25,8.7,-0.201,64.9
+naics_2,72,12.18,8.59,-0.1864,65.3
+naics_2,81,8.41,6.82,0.0635,71.7
+naics_2,OTHER,0.76,6.55,0.1009,72.7
+business_age,"Existing, 5 or more years",48.12,6.16,0.172,74.3
+business_age,Less than 3 years old but at least 2,6.0,8.08,-0.1209,67.1
+business_age,Less than 4 years old but at least 3,10.41,6.94,0.0444,71.2
+business_age,Less than 5 years old but at least 4,4.62,7.78,-0.0798,68.1
+business_age,"New, Less than 1 Year old",9.65,8.54,-0.1808,65.6
+business_age,OTHER,0.06,44.09,-2.3163,13.2
+business_age,"Startup, Loan Funds will Open Business",13.7,9.02,-0.2402,64.2
+business_age,Unanswered,7.45,8.26,-0.1446,66.5
+has_collateral_str,NO,29.47,9.08,-0.2476,65.2
+has_collateral_str,YES,70.53,6.46,0.1211,72.4
+jobs_per_100k,"(-inf, 0.502]",16.67,5.63,0.2675,73.0
+jobs_per_100k,"(0.502, 2]",16.95,6.61,0.097,71.1
+jobs_per_100k,"(2, 4.44]",16.39,7.1,0.0201,70.3
+jobs_per_100k,"(20, inf]",14.8,9.48,-0.2952,66.9
+jobs_per_100k,"(4.44, 8.98]",16.66,7.18,0.0082,70.2
+jobs_per_100k,"(8.98, 20]",18.53,7.62,-0.056,69.5
+rate_type,F,19.49,5.3,0.3305,77.0
+rate_type,V,80.51,7.7,-0.0676,68.7
+log_gross_approval,"(-inf, 10.1]",21.79,9.14,-0.255,69.5
+log_gross_approval,"(10.1, 10.8]",15.06,7.13,0.0154,70.1
+log_gross_approval,"(10.8, 11.5]",13.18,6.74,0.0756,70.3
+log_gross_approval,"(11.5, 12.4]",16.65,6.77,0.0705,70.2
+log_gross_approval,"(12.4, 13.2]",16.66,6.57,0.1028,70.3
+log_gross_approval,"(13.2, inf]",16.67,6.34,0.1418,70.4

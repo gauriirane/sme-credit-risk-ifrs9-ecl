@@ -1,0 +1,4 @@
+scenario,delta_unemp_pp,logit_shift,loans,total_ead_bn,avg_pd_life_pct,avg_pd_12m_pct,s1_share_pct,s2_share_pct,s3_share_pct,s1_ecl_net_m,s2_ecl_net_m,s3_ecl_net_m,total_ecl_net_m,total_ecl_gross_m,ecl_net_coverage_pct,ecl_gross_coverage_pct,guarantee_shield_saving_m,guarantee_shield_pct
+Baseline,0.0,0.0,148521,50.82,6.54,2.08,92.41,0.31,7.28,124.14,9.79,502.84,636.77,2400.35,1.25,4.72,1763.59,73.5
+Mild_Downturn,1.5,0.4975,148521,50.82,10.26,3.3,85.01,7.71,7.28,183.41,78.41,502.84,764.66,2905.32,1.5,5.72,2140.66,73.7
+Severe_Shock,4.0,1.3268,148521,50.82,20.52,6.86,0.0,92.72,7.28,0.0,1677.72,502.84,2180.57,8196.06,4.29,16.13,6015.49,73.4

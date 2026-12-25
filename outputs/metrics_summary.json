@@ -1,0 +1,407 @@
+{
+  "dataset": "US SBA 7(a) FOIA (asof_260930, FY2000\u2013FY2019) + FRED (UNRATE, GDPC1)",
+  "raw_rows": 1236084,
+  "clean_fy2000_2016_splits": [
+    {
+      "cohort_split": "TRAIN",
+      "fy_start": 2000,
+      "fy_end": 2006,
+      "loans": 419310,
+      "gross_exposure_bn": 74.53,
+      "default_rate_pct": 20.82,
+      "avg_gross_lgd_pct": 71.85,
+      "avg_net_lgd_pct": 27.54,
+      "avg_guarantee_pct": 64.1
+    },
+    {
+      "cohort_split": "OOT_CRISIS",
+      "fy_start": 2007,
+      "fy_end": 2009,
+      "loans": 184561,
+      "gross_exposure_bn": 30.69,
+      "default_rate_pct": 30.48,
+      "avg_gross_lgd_pct": 79.83,
+      "avg_net_lgd_pct": 30.54,
+      "avg_guarantee_pct": 62.49
+    },
+    {
+      "cohort_split": "OOT_RECOVERY",
+      "fy_start": 2010,
+      "fy_end": 2013,
+      "loans": 160535,
+      "gross_exposure_bn": 51.92,
+      "default_rate_pct": 7.23,
+      "avg_gross_lgd_pct": 68.17,
+      "avg_net_lgd_pct": 21.54,
+      "avg_guarantee_pct": 66.25
+    },
+    {
+      "cohort_split": "OOT_NORMAL",
+      "fy_start": 2014,
+      "fy_end": 2016,
+      "loans": 148521,
+      "gross_exposure_bn": 50.82,
+      "default_rate_pct": 7.28,
+      "avg_gross_lgd_pct": 71.11,
+      "avg_net_lgd_pct": 26.25,
+      "avg_guarantee_pct": 62.95
+    }
+  ],
+  "scorecard_meta": {
+    "train_period": "FY2010\u2013FY2013",
+    "oot_period": "FY2014\u2013FY2016",
+    "base_score": 600.0,
+    "base_odds": 50.0,
+    "pdo": 20.0,
+    "intercept": -2.5470834977628027,
+    "selected_features": [
+      "processing_method",
+      "guarantee_pct",
+      "naics_2",
+      "business_age",
+      "has_collateral_str",
+      "jobs_per_100k",
+      "rate_type",
+      "log_gross_approval"
+    ],
+    "feature_coefficients": {
+      "processing_method": -0.6854,
+      "guarantee_pct": -0.3472,
+      "naics_2": -0.888,
+      "business_age": -0.8506,
+      "has_collateral_str": -0.6783,
+      "jobs_per_100k": -0.3733,
+      "rate_type": -0.7309,
+      "log_gross_approval": -0.0845
+    },
+    "band_edges": [
+      300,
+      480,
+      510,
+      535,
+      560,
+      590,
+      620,
+      900
+    ],
+    "excluded_sr11_7": [
+      "term_months (post-default workout truncation leakage)",
+      "initial_apr (pricing circularity; kept as external APR benchmark)",
+      "FY2000\u2013FY2009 for scorecard fit (CollateralInd back-fill reporting break; retained for macro stress OLS)"
+    ]
+  },
+  "leakage_audit": [
+    {
+      "version": "With Leaked term_months (INVALID)",
+      "oot_auc": 0.9676,
+      "oot_ks": 0.8427,
+      "note": "Post-default shortened term (med 53 mo CHGOFF vs 84 mo PIF)"
+    },
+    {
+      "version": "Clean Origination Only (VALID)",
+      "oot_auc": 0.6367,
+      "oot_ks": 0.1992,
+      "note": "Strictly zero post-origination fields; auditable under SR 11-7"
+    }
+  ],
+  "model_comparison": [
+    {
+      "cohort_split": "MOD_TRAIN (10\u201313)",
+      "model": "WoE_Logistic_Scorecard",
+      "loans": 160535,
+      "actual_dr_pct": 7.23,
+      "mean_pred_pd_pct": 7.24,
+      "cal_gap_bps": 1.0,
+      "auc": 0.6307,
+      "gini": 0.2615,
+      "ks": 0.1855,
+      "brier": 0.0657,
+      "psi_vs_train": 0.0
+    },
+    {
+      "cohort_split": "MOD_TRAIN (10\u201313)",
+      "model": "LightGBM_Benchmark",
+      "loans": 160535,
+      "actual_dr_pct": 7.23,
+      "mean_pred_pd_pct": 7.23,
+      "cal_gap_bps": 0.0,
+      "auc": 0.7137,
+      "gini": 0.4274,
+      "ks": 0.3059,
+      "brier": 0.0638,
+      "psi_vs_train": 0.0
+    },
+    {
+      "cohort_split": "MOD_OOT (14\u201316)",
+      "model": "WoE_Logistic_Scorecard",
+      "loans": 148521,
+      "actual_dr_pct": 7.28,
+      "mean_pred_pd_pct": 6.54,
+      "cal_gap_bps": -74.0,
+      "auc": 0.6201,
+      "gini": 0.2402,
+      "ks": 0.1793,
+      "brier": 0.0667,
+      "psi_vs_train": 0.046
+    },
+    {
+      "cohort_split": "MOD_OOT (14\u201316)",
+      "model": "LightGBM_Benchmark",
+      "loans": 148521,
+      "actual_dr_pct": 7.28,
+      "mean_pred_pd_pct": 6.38,
+      "cal_gap_bps": -90.0,
+      "auc": 0.6367,
+      "gini": 0.2733,
+      "ks": 0.1992,
+      "brier": 0.0666,
+      "psi_vs_train": 0.0411
+    },
+    {
+      "cohort_split": "OOT_2014",
+      "model": "WoE_Logistic_Scorecard",
+      "loans": 43976,
+      "actual_dr_pct": 6.66,
+      "mean_pred_pd_pct": 6.47,
+      "cal_gap_bps": -20.0,
+      "auc": 0.6161,
+      "gini": 0.2322,
+      "ks": 0.171,
+      "brier": 0.0616,
+      "psi_vs_train": 0.0493
+    },
+    {
+      "cohort_split": "OOT_2014",
+      "model": "LightGBM_Benchmark",
+      "loans": 43976,
+      "actual_dr_pct": 6.66,
+      "mean_pred_pd_pct": 6.32,
+      "cal_gap_bps": -34.0,
+      "auc": 0.6376,
+      "gini": 0.2753,
+      "ks": 0.2002,
+      "brier": 0.0613,
+      "psi_vs_train": 0.0447
+    },
+    {
+      "cohort_split": "OOT_2015",
+      "model": "WoE_Logistic_Scorecard",
+      "loans": 52316,
+      "actual_dr_pct": 7.24,
+      "mean_pred_pd_pct": 6.54,
+      "cal_gap_bps": -71.0,
+      "auc": 0.6134,
+      "gini": 0.2268,
+      "ks": 0.1705,
+      "brier": 0.0665,
+      "psi_vs_train": 0.0454
+    },
+    {
+      "cohort_split": "OOT_2015",
+      "model": "LightGBM_Benchmark",
+      "loans": 52316,
+      "actual_dr_pct": 7.24,
+      "mean_pred_pd_pct": 6.44,
+      "cal_gap_bps": -80.0,
+      "auc": 0.6304,
+      "gini": 0.2608,
+      "ks": 0.1923,
+      "brier": 0.0663,
+      "psi_vs_train": 0.0372
+    },
+    {
+      "cohort_split": "OOT_2016",
+      "model": "WoE_Logistic_Scorecard",
+      "loans": 52229,
+      "actual_dr_pct": 7.83,
+      "mean_pred_pd_pct": 6.6,
+      "cal_gap_bps": -124.0,
+      "auc": 0.6281,
+      "gini": 0.2561,
+      "ks": 0.1958,
+      "brier": 0.0713,
+      "psi_vs_train": 0.0497
+    },
+    {
+      "cohort_split": "OOT_2016",
+      "model": "LightGBM_Benchmark",
+      "loans": 52229,
+      "actual_dr_pct": 7.83,
+      "mean_pred_pd_pct": 6.37,
+      "cal_gap_bps": -147.0,
+      "auc": 0.6416,
+      "gini": 0.2832,
+      "ks": 0.2106,
+      "brier": 0.0712,
+      "psi_vs_train": 0.0442
+    }
+  ],
+  "ecl_macro_meta": {
+    "revolver_ccf": 0.5,
+    "sicr_pd_mult": 1.75,
+    "yr1_default_share": 0.0096,
+    "median_months_to_default": 56.1,
+    "global_train_gross_lgd": 0.6817,
+    "macro_1f_alpha": -1.9814,
+    "macro_1f_beta_unemp": 0.3317,
+    "macro_1f_pvalue": 0.000299,
+    "macro_1f_r2": 0.5931,
+    "macro_1f_adj_r2": 0.566,
+    "macro_2f_adj_r2": 0.6364,
+    "scenarios": {
+      "Baseline": 0.0,
+      "Mild_Downturn": 1.5,
+      "Severe_Shock": 4.0
+    }
+  },
+  "ecl_3stage_summary": [
+    {
+      "scenario": "Baseline",
+      "delta_unemp_pp": 0.0,
+      "logit_shift": 0.0,
+      "loans": 148521,
+      "total_ead_bn": 50.82,
+      "avg_pd_life_pct": 6.54,
+      "avg_pd_12m_pct": 2.08,
+      "s1_share_pct": 92.41,
+      "s2_share_pct": 0.31,
+      "s3_share_pct": 7.28,
+      "s1_ecl_net_m": 124.14,
+      "s2_ecl_net_m": 9.79,
+      "s3_ecl_net_m": 502.84,
+      "total_ecl_net_m": 636.77,
+      "total_ecl_gross_m": 2400.35,
+      "ecl_net_coverage_pct": 1.25,
+      "ecl_gross_coverage_pct": 4.72,
+      "guarantee_shield_saving_m": 1763.59,
+      "guarantee_shield_pct": 73.5
+    },
+    {
+      "scenario": "Mild_Downturn",
+      "delta_unemp_pp": 1.5,
+      "logit_shift": 0.4975,
+      "loans": 148521,
+      "total_ead_bn": 50.82,
+      "avg_pd_life_pct": 10.26,
+      "avg_pd_12m_pct": 3.3,
+      "s1_share_pct": 85.01,
+      "s2_share_pct": 7.71,
+      "s3_share_pct": 7.28,
+      "s1_ecl_net_m": 183.41,
+      "s2_ecl_net_m": 78.41,
+      "s3_ecl_net_m": 502.84,
+      "total_ecl_net_m": 764.66,
+      "total_ecl_gross_m": 2905.32,
+      "ecl_net_coverage_pct": 1.5,
+      "ecl_gross_coverage_pct": 5.72,
+      "guarantee_shield_saving_m": 2140.66,
+      "guarantee_shield_pct": 73.7
+    },
+    {
+      "scenario": "Severe_Shock",
+      "delta_unemp_pp": 4.0,
+      "logit_shift": 1.3268,
+      "loans": 148521,
+      "total_ead_bn": 50.82,
+      "avg_pd_life_pct": 20.52,
+      "avg_pd_12m_pct": 6.86,
+      "s1_share_pct": 0.0,
+      "s2_share_pct": 92.72,
+      "s3_share_pct": 7.28,
+      "s1_ecl_net_m": 0.0,
+      "s2_ecl_net_m": 1677.72,
+      "s3_ecl_net_m": 502.84,
+      "total_ecl_net_m": 2180.57,
+      "total_ecl_gross_m": 8196.06,
+      "ecl_net_coverage_pct": 4.29,
+      "ecl_gross_coverage_pct": 16.13,
+      "guarantee_shield_saving_m": 6015.49,
+      "guarantee_shield_pct": 73.4
+    }
+  ],
+  "ecl_exante_performing": [
+    {
+      "scenario": "Baseline",
+      "delta_unemp_pp": 0.0,
+      "s1_share_pct": 99.61,
+      "s2_share_pct": 0.39,
+      "s1_ecl_net_m": 138.41,
+      "s2_ecl_net_m": 11.24,
+      "total_ecl_net_m": 149.64,
+      "ecl_net_bps": 29.4,
+      "total_ecl_gross_m": 560.85,
+      "ecl_gross_bps": 110.4
+    },
+    {
+      "scenario": "Mild_Downturn",
+      "delta_unemp_pp": 1.5,
+      "s1_share_pct": 91.08,
+      "s2_share_pct": 8.92,
+      "s1_ecl_net_m": 202.83,
+      "s2_ecl_net_m": 88.76,
+      "total_ecl_net_m": 291.58,
+      "ecl_net_bps": 57.4,
+      "total_ecl_gross_m": 1121.05,
+      "ecl_gross_bps": 220.6
+    },
+    {
+      "scenario": "Severe_Shock",
+      "delta_unemp_pp": 4.0,
+      "s1_share_pct": 0.0,
+      "s2_share_pct": 100.0,
+      "s1_ecl_net_m": 0.0,
+      "s2_ecl_net_m": 1785.64,
+      "total_ecl_net_m": 1785.64,
+      "ecl_net_bps": 351.3,
+      "total_ecl_gross_m": 6715.49,
+      "ecl_gross_bps": 1321.3
+    }
+  ],
+  "pricing_policy": {
+    "cost_of_funds": 0.0175,
+    "opex_rate": 0.0125,
+    "capital_ratio": 0.08,
+    "target_roe": 0.12,
+    "capital_charge": 0.0096,
+    "fixed_hurdle": 0.0396,
+    "fallback_median_apr_pct": 6.0
+  },
+  "optimal_cutoff": [
+    {
+      "scenario": "Baseline",
+      "delta_unemp_pp": 0.0,
+      "approve_all_profit_m": 2891.45,
+      "optimal_cutoff": 515,
+      "opt_approval_rate_pct": 99.82,
+      "opt_portfolio_pd_pct": 6.49,
+      "opt_el_rate_pct": 1.09,
+      "opt_net_profit_m": 2893.4,
+      "profit_lift_vs_all_m": 1.95,
+      "el_avoided_vs_all_m": 7.86
+    },
+    {
+      "scenario": "Mild_Downturn",
+      "delta_unemp_pp": 1.5,
+      "approve_all_profit_m": 2436.49,
+      "optimal_cutoff": 530,
+      "opt_approval_rate_pct": 99.76,
+      "opt_portfolio_pd_pct": 10.18,
+      "opt_el_rate_pct": 1.72,
+      "opt_net_profit_m": 2443.18,
+      "profit_lift_vs_all_m": 6.69,
+      "el_avoided_vs_all_m": 14.78
+    },
+    {
+      "scenario": "Severe_Shock",
+      "delta_unemp_pp": 4.0,
+      "approve_all_profit_m": 1171.03,
+      "optimal_cutoff": 535,
+      "opt_approval_rate_pct": 99.7,
+      "opt_portfolio_pd_pct": 20.4,
+      "opt_el_rate_pct": 3.48,
+      "opt_net_profit_m": 1187.92,
+      "profit_lift_vs_all_m": 16.89,
+      "el_avoided_vs_all_m": 22.7
+    }
+  ]
+}

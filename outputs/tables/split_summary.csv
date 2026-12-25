@@ -1,0 +1,5 @@
+cohort_split,fy_start,fy_end,loans,gross_exposure_bn,default_rate_pct,avg_gross_lgd_pct,avg_net_lgd_pct,avg_guarantee_pct
+TRAIN,2000,2006,419310,74.53,20.82,71.85,27.54,64.1
+OOT_CRISIS,2007,2009,184561,30.69,30.48,79.83,30.54,62.49
+OOT_RECOVERY,2010,2013,160535,51.92,7.23,68.17,21.54,66.25
+OOT_NORMAL,2014,2016,148521,50.82,7.28,71.11,26.25,62.95

@@ -1,0 +1,4 @@
+scenario,delta_unemp_pp,s1_share_pct,s2_share_pct,s1_ecl_net_m,s2_ecl_net_m,total_ecl_net_m,ecl_net_bps,total_ecl_gross_m,ecl_gross_bps
+Baseline,0.0,99.61,0.39,138.41,11.24,149.64,29.4,560.85,110.4
+Mild_Downturn,1.5,91.08,8.92,202.83,88.76,291.58,57.4,1121.05,220.6
+Severe_Shock,4.0,0.0,100.0,0.0,1785.64,1785.64,351.3,6715.49,1321.3

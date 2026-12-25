@@ -1,0 +1,13 @@
+feature,type,n_bins,iv
+processing_method,categorical,8,0.1339
+guarantee_pct,numeric,4,0.0696
+naics_2,categorical,20,0.0445
+business_age,categorical,8,0.036
+has_collateral_str,categorical,2,0.0299
+jobs_per_100k,numeric,6,0.0275
+rate_type,categorical,2,0.0223
+log_gross_approval,numeric,6,0.0222
+same_state_str,categorical,2,0.008
+business_type,categorical,4,0.0077
+is_franchise_str,categorical,2,0.0001
+is_revolver_str,categorical,1,0.0

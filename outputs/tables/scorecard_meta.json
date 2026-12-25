@@ -1,0 +1,43 @@
+{
+  "train_period": "FY2010\u2013FY2013",
+  "oot_period": "FY2014\u2013FY2016",
+  "base_score": 600.0,
+  "base_odds": 50.0,
+  "pdo": 20.0,
+  "intercept": -2.5470834977628027,
+  "selected_features": [
+    "processing_method",
+    "guarantee_pct",
+    "naics_2",
+    "business_age",
+    "has_collateral_str",
+    "jobs_per_100k",
+    "rate_type",
+    "log_gross_approval"
+  ],
+  "feature_coefficients": {
+    "processing_method": -0.6854,
+    "guarantee_pct": -0.3472,
+    "naics_2": -0.888,
+    "business_age": -0.8506,
+    "has_collateral_str": -0.6783,
+    "jobs_per_100k": -0.3733,
+    "rate_type": -0.7309,
+    "log_gross_approval": -0.0845
+  },
+  "band_edges": [
+    300,
+    480,
+    510,
+    535,
+    560,
+    590,
+    620,
+    900
+  ],
+  "excluded_sr11_7": [
+    "term_months (post-default workout truncation leakage)",
+    "initial_apr (pricing circularity; kept as external APR benchmark)",
+    "FY2000\u2013FY2009 for scorecard fit (CollateralInd back-fill reporting break; retained for macro stress OLS)"
+  ]
+}

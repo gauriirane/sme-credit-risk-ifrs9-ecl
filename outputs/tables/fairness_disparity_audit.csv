@@ -1,0 +1,13 @@
+dimension,segment,loans,approval_rate_pct,actual_dr_pct,avg_score,disparate_impact_ratio
+has_collateral_str,NO,41482,61.65,9.22,561.0,0.769
+has_collateral_str,YES,107039,80.18,6.53,567.3,1.0
+business_age,Existing or more than 2 years old,13,0.0,38.46,510.9,0.0
+business_age,"Existing, 5 or more years",71636,91.26,5.78,570.3,1.0
+business_age,Less than 3 years old but at least 2,9757,69.03,9.06,562.7,0.756
+business_age,Less than 4 years old but at least 3,7827,83.43,8.06,567.1,0.914
+business_age,Less than 5 years old but at least 4,7146,74.91,8.03,564.2,0.821
+business_age,"New, Less than 1 Year old",19066,56.94,8.45,560.4,0.624
+business_age,"Startup, Loan Funds will Open Business",22802,44.36,9.19,558.4,0.486
+business_age,UNKNOWN,333,0.0,24.02,509.2,0.0
+business_age,Unanswered,9941,64.68,7.99,562.0,0.709
+is_revolver_str,TERM,148521,75.0,7.28,565.6,1.0

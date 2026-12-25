@@ -1,0 +1,17 @@
+# Ignore large raw FOIA CSV/XLSX downloads (reproducible via official data.sba.gov & FRED URLs)
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.zip
+data/processed/*.duckdb
+data/processed/*.parquet
+
+# Keep public repo executive-clean (hide internal planning & session logs)
+00_MASTER_INDEX.md
+01_PROJECT_PLAN.md
+02_SESSION_CONTEXT_LOG.md
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

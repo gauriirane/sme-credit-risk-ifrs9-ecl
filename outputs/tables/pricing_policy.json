@@ -1,0 +1,9 @@
+{
+  "cost_of_funds": 0.0175,
+  "opex_rate": 0.0125,
+  "capital_ratio": 0.08,
+  "target_roe": 0.12,
+  "capital_charge": 0.0096,
+  "fixed_hurdle": 0.0396,
+  "fallback_median_apr_pct": 6.0
+}
